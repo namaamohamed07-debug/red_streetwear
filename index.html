@@ -155,7 +155,7 @@ body{background:#000;color:#fff}
     <p id="customSummary" style="color:#FFD400;margin-top:12px;font-weight:bold">BLACK - FRONT - 1 DESIGN - Size L - LE 1100</p>
     <p id="customPriceBreakdown" style="color:#aaa;font-size:12px;margin-top:4px">Base LE 1100 (First 2 designs FREE)</p>
     <button class="order-btn" style="padding:14px;font-size:16px" onclick="openCustomOrder()">ORDER ON WHATSAPP</button>
-    <p style="color:#888;font-size:11px;margin-top:6px">After ordering, your hoodie image will download, send it on WhatsApp</p>
+    <p style="color:#888;font-size:11px;margin-top:6px">After ordering, your hoodie image will show here - save it and send it on WhatsApp</p>
   </div>
 </div>
 
@@ -207,7 +207,7 @@ body{background:#000;color:#fff}
     <textarea id="o-address" placeholder="Address"></textarea>
     <button class="order-btn" style="margin:0;width:100%;padding:15px;font-size:16px" onclick="sendOrder()">ORDER NOW</button>
     <a id="waFallback" class="wa-fallback" href="#" target="_blank" rel="noopener">👉 If WhatsApp didn't open, Tap Here</a>
-    <p id="waNote" style="display:none;color:#25D366;font-size:13px;margin-top:10px">✅ Your hoodie image downloaded. Send it in WhatsApp chat.</p>
+    <p id="waNote" style="display:none;color:#25D366;font-size:13px;margin-top:10px">✅ Your hoodie image is ready. Save it and send it in WhatsApp chat.</p>
     <button class="close-btn" onclick="closeOrder()">Cancel</button>
   </div>
 </div>
@@ -494,7 +494,7 @@ function loadReviews(){
   let list = JSON.parse(localStorage.getItem(getKey()) || "[]");
   let html = "";
   if(list.length===0) html = `<p style="color:#888;font-size:13px;margin-top:10px">No reviews yet. Be the first!</p>`;
-  list.forEach(r=>{ html += `<div class="rev-item"><b>${r.name} ★★★★★</b><p>${r.text}</p>`; });
+  list.forEach(r=>{ html += `<div class="rev-item"><b>${r.name} ★★★★★</b><p>${r.text}</p></div>`; });
   document.getElementById("rev-list").innerHTML = html;
 }
 function addReview(){
@@ -513,7 +513,7 @@ function openOrder(){
 }
 function closeOrder(){ document.getElementById("orderModal").classList.remove("open"); document.getElementById("waFallback").style.display="none"; document.getElementById("waNote").style.display="none"; }
 
-// ===== FIXED: Open WhatsApp FIRST, synchronously =====
+// ===== FIXED: WhatsApp opens FIRST + Image shows as popup with Save / Share =====
 async function sendOrder(){
   let name = document.getElementById("o-name").value.trim();
   let phone = document.getElementById("o-phone").value.trim();
@@ -540,25 +540,42 @@ async function sendOrder(){
   fallback.href = waUrl;
   fallback.style.display = "block";
 
-  // 3. If still blocked, try direct navigation as last resort after 800ms
+  // 3. If still blocked, try direct navigation for normal orders
   setTimeout(function(){
     if(!waWin || waWin.closed){
-      // Don't auto-redirect custom orders before download, just keep fallback visible
-      // For normal orders, go directly:
       if(!isCustom){ window.location.href = waUrl; }
     }
   }, 800);
 
-  // 4. Download custom hoodie image AFTER WhatsApp opened
+  // 4. Show custom hoodie image - Save / Share (works on mobile, no auto-download)
   if(isCustom){
     try{
       const canvas = await html2canvas(document.getElementById("customPreview"), {backgroundColor: null, scale: 2});
-      const link = document.createElement("a");
-      link.download = "my-custom-hoodie.png";
-      link.href = canvas.toDataURL("image/png");
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+      const imgData = canvas.toDataURL("image/png");
+      let pop = document.createElement("div");
+      pop.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px";
+      pop.innerHTML = `
+        <h3 style="margin-bottom:10px;text-align:center">✅ YOUR DESIGN IS READY</h3>
+        <p style="color:#FFD400;font-size:13px;margin-bottom:10px;text-align:center">1. Long press on image > Save Image<br>2. Then send it in WhatsApp chat</p>
+        <img src="${imgData}" style="width:100%;max-width:320px;border-radius:16px;border:2px solid #fff">
+        <a href="${imgData}" download="my-custom-hoodie.png" style="background:#fff;color:#000;padding:13px 20px;border-radius:30px;font-weight:bold;text-decoration:none;margin-top:15px;width:100%;max-width:320px;text-align:center">⬇ DOWNLOAD IMAGE</a>
+        <button id="shareBtn" style="background:#25D366;color:#fff;border:none;padding:13px 20px;border-radius:30px;font-weight:bold;margin-top:10px;width:100%;max-width:320px">📤 SHARE TO WHATSAPP</button>
+        <button id="closeImgPop" style="background:#333;color:#fff;border:none;padding:13px 20px;border-radius:30px;margin-top:10px;width:100%;max-width:320px">Close</button>
+      `;
+      document.body.appendChild(pop);
+      document.getElementById("closeImgPop").onclick = ()=> pop.remove();
+      document.getElementById("shareBtn").onclick = async ()=>{
+        try{
+          const res = await fetch(imgData);
+          const blob = await res.blob();
+          const file = new File([blob], "my-custom-hoodie.png", {type:"image/png"});
+          if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+            await navigator.share({files:[file], title:"My Custom Hoodie", text:"My custom hoodie design - RED STREETWEAR"});
+          } else {
+            alert("Long press on the image and choose Save / Share");
+          }
+        }catch(e){ alert("Long press on the image and choose Save / Share"); }
+      };
       document.getElementById("waNote").style.display = "block";
     }catch(e){ console.log(e); }
   }
