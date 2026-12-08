@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RED STREETWEAR</title>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff}
+#splash{position:fixed;top:0;left:0;width:100%;height:100vh;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100}
+#splash img{width:85%;max-width:600px}
+#splash p{margin-top:20px;font-size:13px;letter-spacing:3px;animation:blink 1s infinite}
+@keyframes blink{0%{opacity:1}50%{opacity:0.3}100%{opacity:1}}
+#main{display:none;padding-bottom:30px}
+.header{text-align:center;padding:20px 10px 10px}
+.header h1{font-size:28px;letter-spacing:4px}
+.header h1 span{color:#ff0000}
+.header p{color:#888;font-size:12px;margin-top:5px;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:#111;border-radius:14px;overflow:hidden;text-align:center;padding-bottom:12px}
+.card .img-wrap{position:relative;background:#000;min-height:260px;display:flex;align-items:center;justify-content:center}
+.card .img-wrap img{width:100%;height:260px;object-fit:contain;background:#000;display:block}
+.card b{display:block;font-size:13px;margin:10px 6px 4px;line-height:1.3}
+.price{font-size:13px;white-space:nowrap}
+.price s{color:#777;font-size:12px}
+.save{display:inline-block;background:#FFD400;color:#000;font-size:11px;font-weight:bold;padding:5px 12px;border-radius:20px;margin-top:8px}
+.sizes{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.size-chip{border:1px solid #555;color:#fff;background:#000;padding:5px 10px;border-radius:20px;font-size:12px}
+.order-btn{display:block;background:#ff0000;color:#fff;border:none;width:calc(100% - 20px);margin:12px auto 0;padding:11px;border-radius:30px;font-weight:bold;font-size:14px}
+.custom-sec{background:#111;margin:12px;border-radius:20px;padding:12px;text-align:center;border:1px solid #333}
+.custom-sec h2{font-size:20px;letter-spacing:2px}
+.custom-sec h2 span{color:#ff0000}
+.custom-sec p{color:#888;font-size:12px;margin:6px 0 10px}
+.custom-label{font-size:12px;color:#aaa;margin:12px 0 6px;letter-spacing:1px}
+.custom-colors{display:flex;gap:12px;justify-content:center}
+.custom-colors button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;cursor:pointer}
+.custom-colors button.active{outline:3px solid red}
+.designs{display:flex;gap:8px;overflow-x:auto;padding-bottom:5px;justify-content:flex-start}
+.design-opt{border:2px solid #333;border-radius:12px;overflow:hidden;cursor:pointer;background:#000;padding:4px;min-width:70px;flex-shrink:0}
+.design-opt.active{border-color:#ff0000}
+.design-opt img{width:100%;height:60px;object-fit:contain}
+.design-opt span{font-size:10px;display:block;margin-top:3px}
+.custom-sizes{display:flex;gap:10px;justify-content:center;margin-top:5px}
+.custom-sizes button{width:50px;height:38px;border-radius:20px;background:transparent;color:#fff;border:1px solid #555;font-weight:bold}
+.custom-sizes button.active{background:#fff;color:#000}
+.view-btn{border:none;padding:9px 16px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:13px}
+.layer-item{display:flex;align-items:center;justify-content:space-between;background:#000;border:1px solid #333;border-radius:10px;padding:6px 10px;margin-top:6px;font-size:12px}
+.layer-item.active{border-color:#ff0000}
+.layer-item button{background:#ff0000;color:#fff;border:none;padding:4px 10px;border-radius:20px;font-size:11px}
+.ctrl-btn{background:#333;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:13px}
+.ctrl-btn.red{background:#ff0000}
+.p-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:200;overflow-y:auto}
+.p-modal.open{display:block}
+.p-top{display:flex;justify-content:space-between;align-items:center;padding:15px}
+.p-top button{background:none;border:1px solid #fff;color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px}
+.p-img{position:relative;text-align:center;background:#000;display:flex;align-items:center;justify-content:center}
+.p-img img{width:100%;max-width:450px;height:420px;object-fit:contain;background:#000}
+.p-arrow{position:absolute;top:50%;transform:translateY(-50%);background:#fff;border:none;width:45px;height:45px;border-radius:50%;font-size:20px}
+.p-arrow.l{left:12px}.p-arrow.r{right:12px}
+.p-info{text-align:center;padding:15px}
+.p-info h2{font-size:20px}
+.p-info .stars{color:#FFD400;margin:8px 0;font-size:15px}
+.p-info .price2{font-size:18px;margin:8px 0}
+.p-info .price2 s{color:#777;font-size:14px}
+.p-colors{display:flex;gap:12px;justify-content:center;margin:14px 0 6px}
+.p-dot{width:32px;height:32px;border-radius:50%;border:2px solid #fff;cursor:pointer}
+.p-dot.active{outline:3px solid red}
+.p-view{font-size:13px;color:#ddd;margin-bottom:10px}
+.p-desc{color:#ccc;font-size:13px;line-height:1.6;margin:12px 0}
+.p-sizes{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.p-sizes button{width:55px;height:42px;border-radius:20px;background:transparent;color:#fff;border:1px solid #555;font-weight:bold}
+.p-sizes button.active{background:#fff;color:#000}
+.footer-red{background:red;text-align:center;padding:14px;border-radius:0 0 20px 20px;margin:15px;font-weight:bold}
+.reviews{background:#111;margin:15px;border-radius:14px;padding:15px;text-align:left}
+.reviews h3{margin-bottom:10px}
+.reviews input,.reviews textarea{width:100%;background:#000;color:#fff;border:1px solid #444;border-radius:10px;padding:11px;margin-bottom:10px;font-size:14px}
+.reviews textarea{height:70px;resize:none}
+.rev-item{background:#000;border:1px solid #333;border-radius:10px;padding:10px;margin-top:10px}
+.rev-item b{color:#FFD400;font-size:13px}
+.rev-item p{font-size:13px;color:#ddd;margin-top:4px}
+#orderModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:300;align-items:center;justify-content:center;padding:15px}
+#orderModal.open{display:flex}
+.order-box{background:#111;width:100%;max-width:420px;border-radius:20px;padding:20px;text-align:center}
+.order-box h2{margin-bottom:5px}
+.order-box p{color:#999;font-size:13px;margin-bottom:15px}
+.order-box input,.order-box textarea{width:100%;background:#000;color:#fff;border:1px solid #444;border-radius:12px;padding:13px;margin-bottom:12px;font-size:15px}
+.order-box textarea{height:70px;resize:none}
+.order-box .close-btn{background:#333;color:#fff;border:none;width:100%;padding:13px;border-radius:30px;margin-top:5px}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <img src="logo.jpg">
+  <p>LOADING...</p>
+</div>
+
+<div id="main">
+  <div class="header">
+    <h1>RED <span>STREETWEAR</span></h1>
+    <p>NEW DROP - HOODIES</p>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <div class="custom-sec" id="customize">
+    <h2>DESIGN YOUR <span>OWN HOODIE</span> 🔥</h2>
+    <p>CUSTOMIZE YOUR HOODIE - First 2 designs FREE, each extra design +LE 50</p>
+    <div style="background:#000;border:1px solid #FFD400;border-radius:12px;padding:10px;margin:8px 0;font-size:12px;line-height:1.6">
+      <b style="color:#FFD400">PRICING:</b><br>
+      1 - 2 Designs = <b>LE 1100</b> (FREE)<br>
+      3 Designs = <b>LE 1150</b> (+LE 50)<br>
+      4 Designs = <b>LE 1200</b> (+LE 100)
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-bottom:8px">
+      <button id="viewFrontBtn" class="view-btn" style="background:#fff;color:#000" onclick="setHoodieView('front')">FRONT</button>
+      <button id="viewBackBtn" class="view-btn" style="background:#333;color:#fff" onclick="setHoodieView('back')">BACK</button>
+    </div>
+    <div id="customPreview" style="position:relative;width:100%;max-width:260px;height:300px;margin:0 auto;border-radius:16px;overflow:hidden;background:#111;touch-action:none">
+      <img id="hoodieBase" src="hoodie-black-front.jpg" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:16px">
+      <div id="layersBox" style="position:absolute;inset:0;z-index:5"></div>
+      <div id="dragHint" style="position:absolute;bottom:6px;left:0;right:0;font-size:11px;color:#fff;background:rgba(0,0,0,0.5);padding:4px;z-index:6">Hold the design and drag it anywhere 👆</div>
+    </div>
+    <div class="custom-label">SELECTED DESIGN: <span id="selectedName" style="color:#FFD400">-</span> - ROTATION: <span id="rotateVal" style="color:#FFD400">0°</span></div>
+    <div class="custom-label">Resize Selected Design</div>
+    <input type="range" id="designSize" min="40" max="200" value="110" style="width:80%" oninput="resizeSelected(this.value)">
+    <div class="custom-label">Rotate Selected Design 🔄</div>
+    <div style="display:flex;gap:8px;justify-content:center;align-items:center">
+      <button class="ctrl-btn" onclick="rotateSelected(-15)">↺ -15°</button>
+      <input type="range" id="rotateSlider" min="0" max="360" value="0" style="width:45%" oninput="rotateSelectedTo(this.value)">
+      <button class="ctrl-btn" onclick="rotateSelected(15)">↻ +15°</button>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap">
+      <button class="ctrl-btn" onclick="rotateSelected(90)">Rotate 90°</button>
+      <button class="ctrl-btn" onclick="rotateSelectedTo(0)">Reset 0°</button>
+      <button class="ctrl-btn red" onclick="deleteSelected()">🗑 Delete Selected</button>
+      <button class="ctrl-btn" onclick="clearAllLayers()">Clear All</button>
+    </div>
+    <div class="custom-label">1 - Choose Hoodie Color</div>
+    <div class="custom-colors">
+      <button id="c-black" style="background:#000" class="active" onclick="setCustomColor('black')"></button>
+      <button id="c-white" style="background:#fff" onclick="setCustomColor('white')"></button>
+    </div>
+    <div class="custom-label">2 - Tap a design to add it - First 2 FREE, extra +LE 50 each</div>
+    <div class="designs" id="designsList"></div>
+    <div id="layersList" style="margin-top:8px"></div>
+    <p style="color:#555;font-size:11px;margin-top:4px">To add a new design, put its image in the folder named design-10.jpg and it will appear here automatically</p>
+    <div class="custom-label">3 - Choose Size</div>
+    <div class="custom-sizes" id="customSizes">
+      <button onclick="setCustomSize(this)">M</button>
+      <button class="active" onclick="setCustomSize(this)">L</button>
+      <button onclick="setCustomSize(this)">XL</button>
+    </div>
+    <p id="customSummary" style="color:#FFD400;margin-top:12px;font-weight:bold">BLACK - FRONT - 1 DESIGN - Size L - LE 1100</p>
+    <p id="customPriceBreakdown" style="color:#aaa;font-size:12px;margin-top:4px">Base LE 1100 (First 2 designs FREE)</p>
+    <button class="order-btn" style="padding:14px;font-size:16px" onclick="openCustomOrder()">ORDER ON WHATSAPP</button>
+    <p style="color:#888;font-size:11px;margin-top:6px">After ordering, your hoodie image will download, send it on WhatsApp</p>
+  </div>
+</div>
+
+<div class="p-modal" id="modal">
+  <div class="p-top">
+    <button onclick="closeModal()">←</button>
+    <button onclick="closeModal()">X</button>
+  </div>
+  <div class="p-img">
+    <img id="m-img" src="">
+    <button class="p-arrow l" onclick="toggleView()">←</button>
+    <button class="p-arrow r" onclick="toggleView()">→</button>
+  </div>
+  <div class="p-info">
+    <h2 id="m-name"></h2>
+    <div class="stars">★★★★★ 4.8 (120 reviews)</div>
+    <div class="price2"><s>LE 1000</s> <b>LE 950</b> <span class="save">Save LE 50</span></div>
+    <div class="p-colors">
+      <div class="p-dot active" id="dot-black" style="background:#000" onclick="setColor('black')"></div>
+      <div class="p-dot" id="dot-white" style="background:#fff" onclick="setColor('white')"></div>
+    </div>
+    <div class="p-view" id="m-view">FRONT - BLACK</div>
+    <div id="m-extra" style="color:#FFD400;font-size:13px"></div>
+    <p class="p-desc">Premium heavyweight cotton - Relaxed fit - Ribbed cuffs & hem - Streetwear essential</p>
+    <b>Select Size</b>
+    <div class="p-sizes" id="m-sizes">
+      <button onclick="setSize(this)">M</button>
+      <button class="active" onclick="setSize(this)">L</button>
+      <button onclick="setSize(this)">XL</button>
+    </div>
+    <button class="order-btn" style="padding:15px;font-size:17px" onclick="openOrder()">ORDER NOW</button>
+    <div class="reviews">
+      <h3>Customer Reviews</h3>
+      <input id="rev-name" placeholder="Your Name">
+      <textarea id="rev-text" placeholder="Write your review..."></textarea>
+      <button class="order-btn" style="margin:0;width:100%" onclick="addReview()">SUBMIT REVIEW</button>
+      <div id="rev-list"></div>
+    </div>
+  </div>
+  <div class="footer-red">red-streetwear.vercel.app</div>
+</div>
+
+<div id="orderModal">
+  <div class="order-box">
+    <h2>ORDER NOW</h2>
+    <p id="order-summary"></p>
+    <input id="o-name" placeholder="Full Name">
+    <input id="o-phone" placeholder="Phone Number" type="tel">
+    <textarea id="o-address" placeholder="Address"></textarea>
+    <button class="order-btn" style="margin:0;width:100%;padding:15px;font-size:16px" onclick="sendOrder()">ORDER NOW</button>
+    <button class="close-btn" onclick="closeOrder()">Cancel</button>
+  </div>
+</div>
+
+<script>
+const MY_WHATSAPP = "201013014468";
+const CUSTOM_BASE_PRICE = 1100;
+const EXTRA_DESIGN_PRICE = 50;
+const FREE_DESIGNS = 2;
+function getCustomPrice(){
+  let extra = Math.max(0, layers.length - FREE_DESIGNS);
+  return CUSTOM_BASE_PRICE + extra * EXTRA_DESIGN_PRICE;
+}
+function getCustomPriceText(){
+  let extra = Math.max(0, layers.length - FREE_DESIGNS);
+  if(extra===0) return "Base LE 1100 (First 2 designs FREE)";
+  return "Base LE 1100 + " + extra + " extra design(s) x LE 50 = LE " + getCustomPrice();
+}
+const products = [
+  { name:"RED HOODIE", black:{front:"red-black-front.jpg",back:"red-black-back.jpg"}, white:{front:"red-black-front.jpg",back:"red-black-back.jpg"} },
+  { name:"WHAT? HOODIE", black:{front:"what-black-front.jpg",back:"iseeyou-black-back.jpg"}, white:{front:"what-white-front.jpg",back:"iseeyou-white-back.jpg"}, extra:"FRONT: WHAT? / BACK: I SEE YOU" },
+  { name:"BLUE HOODIE", black:{front:"blue-black-front.jpg",back:"blue-black-back.jpg"}, white:{front:"blue-white-front.jpg",back:"blue-white-back.jpg"} },
+  { name:"SPIDER HOODIE", black:{front:"spider-black-front.jpg",back:"spider-black-back.jpg"}, white:{front:"spider-white-front.jpg",back:"spider-white-back.jpg"}, extra:"FRONT: URBAN VISION / BACK: Strength" },
+];
+const customDesigns = [
+  {name:"DOLLAR $", img:"design-dollar.jpg"},
+  {name:"GHOSTEMANE TEXT", img:"design-ghostemane-text.jpg"},
+  {name:"RED STAR", img:"design-redstar.jpg"},
+  {name:"DIZZY MOON", img:"design-dizzy.jpg"},
+  {name:"DESTRUCT", img:"design-destruct.jpg"},
+  {name:"DARKNESS", img:"design-darkness.jpg"},
+  {name:"MUMMY", img:"design-mummy.jpg"},
+  {name:"GHOST", img:"design-ghost.jpg"},
+  {name:"HORIZON", img:"design-horizon.jpg"},
+];
+let customColor="black", customSize="L", hoodieView="front";
+let layers=[];
+let selectedLayerId=null;
+let layerCounter=0;
+let transparentCache={};
+const designsList=document.getElementById("designsList");
+const layersBox=document.getElementById("layersBox");
+function makeTransparent(src){
+  return new Promise((resolve)=>{
+    if(transparentCache[src]){ resolve(transparentCache[src]); return; }
+    let img=new Image();
+    img.crossOrigin="anonymous";
+    img.onload=()=>{
+      try{
+        let c=document.createElement("canvas");
+        c.width=img.naturalWidth; c.height=img.naturalHeight;
+        let ctx=c.getContext("2d");
+        ctx.drawImage(img,0,0);
+        let data=ctx.getImageData(0,0,c.width,c.height);
+        let d=data.data;
+        for(let i=0;i<d.length;i+=4){
+          let r=d[i], g=d[i+1], b=d[i+2];
+          let brightness=(r+g+b)/3;
+          if(brightness<28){ d[i+3]=0; }
+          else if(brightness<60){ d[i+3]=Math.floor((brightness-28)/32*255); }
+        }
+        ctx.putImageData(data,0,0);
+        let out=c.toDataURL("image/png");
+        transparentCache[src]=out;
+        resolve(out);
+      }catch(e){ resolve(src); }
+    };
+    img.onerror=()=>resolve(src);
+    img.src=src;
+  });
+}
+function renderDesigns(){
+  designsList.innerHTML="";
+  customDesigns.forEach((d,i)=>{
+    let div=document.createElement("div");
+    div.className="design-opt";
+    div.innerHTML=`<img src="${d.img}"><span>${d.name}</span><span style="color:#FFD400">+ ADD</span>`;
+    div.onclick=()=>addLayer(i);
+    designsList.appendChild(div);
+  });
+}
+renderDesigns();
+for(let n=10; n<=30; n++){
+  ["design-"+n+".jpg","design-"+n+".png"].forEach(fileName=>{
+    let img=new Image();
+    img.onload=()=>{
+      if(customDesigns.some(d=>d.img===fileName)) return;
+      customDesigns.push({name:"DESIGN "+n, img:fileName});
+      renderDesigns();
+    };
+    img.src=fileName;
+  });
+}
+function getHoodieSrc(){
+  if(customColor==="black") return hoodieView==="front" ? "hoodie-black-front.jpg" : "hoodie-black-back.jpg";
+  else return hoodieView==="front" ? "hoodie-white-front.jpg" : "hoodie-white-back.jpg";
+}
+async function addLayer(designIndex){
+  let d=customDesigns[designIndex];
+  layerCounter++;
+  let pos = layers.length===0 ? {x:50,y:55} : layers.length===1 ? {x:50,y:30} : {x:50,y:75};
+  if(layers.length>=2) pos={x:30+Math.random()*40, y:30+Math.random()*40};
+  let cleanImg = await makeTransparent(d.img);
+  let layer={id:layerCounter, name:d.name, img:d.img, cleanImg:cleanImg, x:pos.x, y:pos.y, w:110, rot:0, el:null};
+  layers.push(layer);
+  selectedLayerId=layer.id;
+  renderLayers();
+  updateCustomSummary();
+  document.getElementById("dragHint").style.display="none";
+}
+function renderLayers(){
+  layers.forEach(layer=>{
+    if(!layer.el || !layersBox.contains(layer.el)){
+      let img=document.createElement("img");
+      img.src=layer.cleanImg || layer.img;
+      img.dataset.layerId=layer.id;
+      img.style.cssText=`position:absolute;width:${layer.w}px;transform:translate(-50%,-50%) rotate(${layer.rot}deg);touch-action:none;cursor:grab;z-index:5;background:transparent;`;
+      img.addEventListener("pointerdown", e=>{
+        e.stopPropagation();
+        selectLayer(layer.id);
+        startDragLayer(e, layer, img);
+      });
+      layer.el=img;
+      layersBox.appendChild(img);
+    }
+    layer.el.src = layer.cleanImg || layer.img;
+    layer.el.style.left = layer.x+"%";
+    layer.el.style.top = layer.y+"%";
+    layer.el.style.width = layer.w+"px";
+    layer.el.style.transform = `translate(-50%,-50%) rotate(${layer.rot}deg)`;
+    layer.el.style.outline = selectedLayerId===layer.id ? "2px dashed #FFD400" : "none";
+    layer.el.style.outlineOffset = "-4px";
+  });
+  [...layersBox.children].forEach(child=>{
+    if(!layers.some(l=>l.id==child.dataset.layerId)) child.remove();
+  });
+  let listEl=document.getElementById("layersList");
+  listEl.innerHTML="";
+  layers.forEach((layer,idx)=>{
+    let tag = idx<2 ? "FREE" : "+LE 50";
+    let color = idx<2 ? "#00ff00" : "#FFD400";
+    let div=document.createElement("div");
+    div.className="layer-item "+(selectedLayerId===layer.id?"active":"");
+    div.innerHTML=`<span>🎨 ${layer.name} - ${layer.rot}° - <b style="color:${color}">${tag}</b></span><button onclick="deleteLayer(${layer.id})">Delete X</button>`;
+    div.onclick=(e)=>{ if(e.target.tagName!=="BUTTON") selectLayer(layer.id); };
+    listEl.appendChild(div);
+  });
+  let sel=layers.find(l=>l.id===selectedLayerId);
+  document.getElementById("selectedName").innerText = sel ? sel.name : "-";
+  document.getElementById("rotateVal").innerText = sel ? sel.rot+"°" : "0°";
+  if(sel){ document.getElementById("designSize").value=sel.w; document.getElementById("rotateSlider").value=((sel.rot%360)+360)%360; }
+}
+function selectLayer(id){
+  selectedLayerId=id;
+  renderLayers();
+}
+function deleteLayer(id){
+  layers=layers.filter(l=>l.id!==id);
+  if(selectedLayerId===id) selectedLayerId = layers.length ? layers[layers.length-1].id : null;
+  renderLayers(); updateCustomSummary();
+}
+function deleteSelected(){
+  if(selectedLayerId===null){ alert("Tap a design on the hoodie first to delete it"); return; }
+  deleteLayer(selectedLayerId);
+}
+function clearAllLayers(){
+  layers=[]; selectedLayerId=null; renderLayers(); updateCustomSummary();
+}
+function resizeSelected(v){
+  let sel=layers.find(l=>l.id===selectedLayerId);
+  if(!sel){ alert("Tap a design on the hoodie first"); return; }
+  sel.w=parseInt(v); renderLayers();
+}
+function rotateSelected(deg){
+  let sel=layers.find(l=>l.id===selectedLayerId);
+  if(!sel){ alert("Tap a design on the hoodie first to rotate it"); return; }
+  sel.rot = (sel.rot + deg) % 360;
+  renderLayers();
+}
+function rotateSelectedTo(val){
+  let sel=layers.find(l=>l.id===selectedLayerId);
+  if(!sel) return;
+  sel.rot = parseInt(val);
+  renderLayers();
+}
+let isDragging=false, dragStartX=0, dragStartY=0, dragStartLayerX=0, dragStartLayerY=0, draggingLayer=null, draggingEl=null;
+function startDragLayer(e, layer, imgEl){
+  isDragging=true; draggingLayer=layer; draggingEl=imgEl;
+  dragStartX=e.clientX; dragStartY=e.clientY;
+  dragStartLayerX=layer.x; dragStartLayerY=layer.y;
+  try{ imgEl.setPointerCapture(e.pointerId); }catch(err){}
+  imgEl.addEventListener("pointermove", onDragMove);
+  imgEl.addEventListener("pointerup", onDragEnd, {once:true});
+  imgEl.addEventListener("pointercancel", onDragEnd, {once:true});
+}
+function onDragMove(e){
+  if(!isDragging || !draggingLayer || !draggingEl) return;
+  let rect=document.getElementById("customPreview").getBoundingClientRect();
+  let dx=(e.clientX-dragStartX)/rect.width*100;
+  let dy=(e.clientY-dragStartY)/rect.height*100;
+  draggingLayer.x=Math.max(5, Math.min(95, dragStartLayerX+dx));
+  draggingLayer.y=Math.max(5, Math.min(95, dragStartLayerY+dy));
+  draggingEl.style.left=draggingLayer.x+"%";
+  draggingEl.style.top=draggingLayer.y+"%";
+}
+function onDragEnd(e){
+  isDragging=false;
+  if(draggingEl){ draggingEl.removeEventListener("pointermove", onDragMove); }
+  draggingLayer=null; draggingEl=null;
+  renderLayers();
+}
+function setHoodieView(v){
+  hoodieView=v;
+  document.getElementById("hoodieBase").src=getHoodieSrc();
+  document.getElementById("viewFrontBtn").style.background = v==="front" ? "#fff" : "#333";
+  document.getElementById("viewFrontBtn").style.color = v==="front" ? "#000" : "#fff";
+  document.getElementById("viewBackBtn").style.background = v==="back" ? "#fff" : "#333";
+  document.getElementById("viewBackBtn").style.color = v==="back" ? "#000" : "#fff";
+  updateCustomSummary();
+}
+function setCustomColor(c){
+  customColor=c;
+  document.getElementById("hoodieBase").src=getHoodieSrc();
+  document.getElementById("c-black").classList.toggle("active",c==="black");
+  document.getElementById("c-white").classList.toggle("active",c==="white");
+  renderLayers();
+  updateCustomSummary();
+}
+function setCustomSize(btn){
+  document.querySelectorAll("#customSizes button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active"); customSize=btn.innerText; updateCustomSummary();
+}
+function updateCustomSummary(){
+  let names = layers.map(l=>l.name).join(" + ") || "NO DESIGN";
+  let total = getCustomPrice();
+  document.getElementById("customSummary").innerText = customColor.toUpperCase()+" - "+hoodieView.toUpperCase()+" - "+layers.length+" DESIGN(S): "+names+" - Size "+customSize+" - LE "+total;
+  document.getElementById("customPriceBreakdown").innerText = getCustomPriceText();
+}
+document.getElementById("customPreview").addEventListener("pointerdown", (e)=>{
+  if(e.target.closest("#layersBox")) return;
+  let sel=layers.find(l=>l.id===selectedLayerId);
+  if(!sel) return;
+  let rect=document.getElementById("customPreview").getBoundingClientRect();
+  sel.x=Math.max(5, Math.min(95, (e.clientX-rect.left)/rect.width*100));
+  sel.y=Math.max(5, Math.min(95, (e.clientY-rect.top)/rect.height*100));
+  renderLayers();
+});
+function openCustomOrder(){
+  if(layers.length===0){ alert("Tap a design first to add it to the hoodie"); return; }
+  let names=layers.map(l=>l.name).join(" + ");
+  let total=getCustomPrice();
+  cur={name:"CUSTOM HOODIE - "+names};
+  curColor=customColor; curSize=customSize;
+  document.getElementById("order-summary").innerText = "CUSTOM HOODIE - " + names + " - " + customColor.toUpperCase() + " - " + hoodieView.toUpperCase() + " - Size " + customSize + " - " + getCustomPriceText() + " - TOTAL LE " + total;
+  document.getElementById("orderModal").classList.add("open");
+}
+let cur=null, curColor="black", curView="front", curSize="L";
+const grid=document.getElementById("grid");
+products.forEach((p,i)=>{
+  grid.innerHTML+=`<div class="card">
+    <div class="img-wrap" onclick="openModal(${i})"><img src="${p.black.front}"></div>
+    <b>${p.name}</b>
+    <div class="price"><s>LE 1000.00</s> LE 950.00</div>
+    <span class="save">Save LE 50.00</span>
+    <div class="sizes"><span class="size-chip">M</span><span class="size-chip">L</span><span class="size-chip">XL</span></div>
+    <button class="order-btn" onclick="openModal(${i})">ORDER NOW</button>
+  </div>`;
+});
+function openModal(i){ cur=products[i]; curColor="black"; curView="front"; curSize="L"; updateModal(); loadReviews(); document.getElementById("modal").classList.add("open"); }
+function closeModal(){ document.getElementById("modal").classList.remove("open"); }
+function toggleView(){ curView = curView==="front" ? "back" : "front"; updateModal(); }
+function setColor(c){ curColor=c; updateModal(); }
+function setSize(btn){ document.querySelectorAll("#m-sizes button").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); curSize=btn.innerText; }
+function updateModal(){
+  document.getElementById("m-img").src = cur[curColor][curView];
+  document.getElementById("m-name").innerText = cur.name;
+  document.getElementById("m-view").innerText = curView.toUpperCase()+" - "+curColor.toUpperCase();
+  document.getElementById("m-extra").innerText = cur.extra || "";
+  document.getElementById("dot-black").classList.toggle("active", curColor==="black");
+  document.getElementById("dot-white").classList.toggle("active", curColor==="white");
+}
+function getKey(){ return "reviews_"+cur.name; }
+function loadReviews(){
+  let list = JSON.parse(localStorage.getItem(getKey()) || "[]");
+  let html = "";
+  if(list.length===0) html = `<p style="color:#888;font-size:13px;margin-top:10px">No reviews yet. Be the first!</p>`;
+  list.forEach(r=>{ html += `<div class="rev-item"><b>${r.name} ★★★★★</b><p>${r.text}</p></div>`; });
+  document.getElementById("rev-list").innerHTML = html;
+}
+function addReview(){
+  let n = document.getElementById("rev-name").value.trim();
+  let t = document.getElementById("rev-text").value.trim();
+  if(!n || !t){ alert("Please write your name and review"); return; }
+  let list = JSON.parse(localStorage.getItem(getKey()) || "[]");
+  list.unshift({name:n, text:t});
+  localStorage.setItem(getKey(), JSON.stringify(list));
+  document.getElementById("rev-name").value=""; document.getElementById("rev-text").value="";
+  loadReviews();
+}
+function openOrder(){
+  document.getElementById("order-summary").innerText = cur.name + " - " + curColor.toUpperCase() + " - Size " + curSize + " - LE 950";
+  document.getElementById("orderModal").classList.add("open");
+}
+function closeOrder(){ document.getElementById("orderModal").classList.remove("open"); }
+async function sendOrder(){
+  let name = document.getElementById("o-name").value.trim();
+  let phone = document.getElementById("o-phone").value.trim();
+  let address = document.getElementById("o-address").value.trim();
+  if(!name || !phone || !address){ alert("Please fill Name, Phone and Address"); return; }
+  let isCustom = cur && cur.name && cur.name.includes("CUSTOM");
+  let price = isCustom ? "LE " + getCustomPrice() : "LE 950";
+  let msg = "NEW ORDER - RED STREETWEAR%0A%0A" +
+    "Product: " + cur.name + "%0A" +
+    "Color: " + curColor.toUpperCase() + "%0A" +
+    (isCustom ? "Designs: " + layers.map(l=>l.name).join(" + ") + "%0A" + "Designs Count: " + layers.length + " (First 2 FREE, extra +" + Math.max(0, layers.length-2)*50 + ")%0A" + "View: " + hoodieView.toUpperCase() + "%0A" : "") +
+    "Size: " + curSize + "%0A" +
+    "Price: " + price + "%0A%0A" +
+    "Name: " + name + "%0A" +
+    "Phone: " + phone + "%0A" +
+    "Address: " + address;
+  if(isCustom){
+    try{
+      const canvas = await html2canvas(document.getElementById("customPreview"), {backgroundColor: null, scale: 2});
+      const link = document.createElement("a");
+      link.download = "my-custom-hoodie.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      alert("Your hoodie image has been saved ✅\nAfter WhatsApp opens, send the downloaded image so I can see the exact design");
+    }catch(e){ console.log(e); }
+  }
+  window.open("https://wa.me/" + MY_WHATSAPP + "?text=" + msg, "_blank");
+}
+addLayer(0);
+setTimeout(()=>{ document.getElementById("splash").style.display="none"; document.getElementById("main").style.display="block"; },1500);
+</script>
+</body>
+</html>
